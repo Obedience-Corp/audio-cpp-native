@@ -11,7 +11,8 @@ name="audio-cpp-native-darwin-arm64"
 for b in audiocpp_server audiocpp_cli; do
   [[ -x "$bin/$b" ]] || { echo "Missing $b; run 'just build'." >&2; exit 1; }
   [[ "$(lipo -archs "$bin/$b")" == arm64 ]] || { echo "$b is not an arm64 binary." >&2; exit 1; }
-  "$bin/$b" --version | grep -q "${ENGINE_SHA:0:7}" || { echo "$b was not built from the pinned commit; run 'just build'." >&2; exit 1; }
+  version="$("$bin/$b" --version)"
+  [[ "$version" == *"${ENGINE_SHA:0:7}"* ]] || { echo "$b was not built from the pinned commit; run 'just build'." >&2; exit 1; }
   if otool -L "$bin/$b" | tail -n +2 | grep -vE '^\s+(/usr/lib/|/System/Library/)'; then
     echo "$b needs the libraries above, which other Macs do not have." >&2; exit 1
   fi
