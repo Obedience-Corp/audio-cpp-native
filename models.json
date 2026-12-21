@@ -1,0 +1,31 @@
+{
+  "schema": "audio-cpp-native.models.v1",
+  "models": [
+    {
+      "id": "drama-3",
+      "purpose": "speech",
+      "family": "fish_drama3",
+      "task": "tts",
+      "sample_rate": 44100,
+      "file": "drama-3-backbone-8bit-experts-Q4_K_S.gguf",
+      "url": "https://huggingface.co/Jmica/Drama-3-GGUF/resolve/060acc8e5d9e5d16baf647c775dfe1a1438f5f35/drama-3-backbone-8bit-experts-Q4_K_S.gguf",
+      "bytes": 24603394560,
+      "sha256": "4ffc1028e0133497a551c5661a6b709639c4ac0da38b8d421ee51f52ab4b0574",
+      "license": "Fish Audio Community License 1.0",
+      "license_url": "https://huggingface.co/Jmica/Drama-3-GGUF/resolve/060acc8e5d9e5d16baf647c775dfe1a1438f5f35/LICENSE",
+      "attribution": "Built with Fish Audio"
+    },
+    {
+      "id": "moss-soundeffect-v2",
+      "purpose": "sound",
+      "family": "moss_soundeffect",
+      "task": "gen",
+      "sample_rate": 48000,
+      "file": "moss-soundeffect-v2-q8_0.gguf",
+      "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/3992b70f14da9eea86d85097c0105619177096c2/MOSS-SoundEffect-v2-GGUF/moss-soundeffect-v2-q8_0.gguf",
+      "bytes": 4001175520,
+      "sha256": "99feab80176e5fdd178aa005fa5e4079f8f6a8c45e576b8c4b48f26981ce63a1",
+      "license": "Apache-2.0"
+    }
+  ]
+}
