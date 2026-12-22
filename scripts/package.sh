@@ -50,7 +50,8 @@ mkdir -p "$out/bin" "$out/licenses" "$root/dist"
 if [[ "$os" == darwin ]]; then
   cp "$bin/audiocpp_server" "$bin/audiocpp_cli" "$out/bin/"
 else
-  cp -P "$bin"/* "$out/bin/"
+  # Real files, not links: installers often refuse links in an archive, and SHA256SUMS would not cover them.
+  cp -L "$bin"/* "$out/bin/"
   if [[ "$backend" == cuda ]]; then cp "$bin/../CUDA-EULA.txt" "$out/licenses/"; fi
 fi
 cp "$root/models.json" "$out/"
