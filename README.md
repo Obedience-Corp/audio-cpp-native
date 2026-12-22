@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Obedience-Corp/audio-cpp-native/releases/latest"><img src="https://img.shields.io/github/v/release/Obedience-Corp/audio-cpp-native?color=1ABC9C" alt="Latest release"></a>
   <a href="https://github.com/0xShug0/audio.cpp/tree/v0.9.9"><img src="https://img.shields.io/badge/engine-audio.cpp%20v0.9.9-FF6F3C" alt="Engine: audio.cpp v0.9.9"></a>
   <a href="#packages"><img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Linux-555" alt="Platforms: macOS and Linux"></a>
   <a href="#packages"><img src="https://img.shields.io/badge/GPU-Metal%20%7C%20CUDA%20%7C%20Vulkan-2EA44F" alt="GPU: Metal, CUDA and Vulkan"></a>
@@ -27,10 +28,9 @@
   <a href="#built-with-festival">Festival</a>
 </p>
 
-> [!NOTE]
-> There is no release to download yet. Until the first one, [build the package](#build) for your machine.
-
 ## Packages
+
+Download one from the [latest release](https://github.com/Obedience-Corp/audio-cpp-native/releases/latest):
 
 | Package | Runs on |
 | --- | --- |
@@ -58,8 +58,19 @@ audio-cpp-native-<platform>/
 
 ## Use it with Obey Voice
 
-1. Unpack the package for your machine into your Obey Voice models folder as `audio-cpp`, so that
-   `audio-cpp/bin/audiocpp_server` exists.
+1. Download and unpack the package for your machine. This uses the default models folder; change `models` if you moved
+   yours.
+
+   ```bash
+   package=audio-cpp-native-darwin-arm64   # or a Linux one from the table above
+   models=~/.cache/obey-voice/models
+   curl -fLO "https://github.com/Obedience-Corp/audio-cpp-native/releases/latest/download/$package.tar.gz"
+   curl -fLO "https://github.com/Obedience-Corp/audio-cpp-native/releases/latest/download/$package.tar.gz.sha256"
+   shasum -a 256 -c "$package.tar.gz.sha256"   # sha256sum -c on Linux
+   mkdir -p "$models/audio-cpp"
+   tar -xzf "$package.tar.gz" -C "$models/audio-cpp" --strip-components=1
+   ```
+
 2. Download the Drama 3 model into `drama-3` in the same folder.
 3. Add a voice from a short recording.
 
