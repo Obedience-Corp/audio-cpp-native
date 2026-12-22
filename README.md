@@ -1,14 +1,35 @@
-# audio-cpp-native
+<h1 align="center">audio-cpp-native</h1>
 
-A pinned, checksummed build of [audio.cpp](https://github.com/0xShug0/audio.cpp), packaged so
-[Obey Voice](https://github.com/Obedience-Corp/obey-voice) can narrate with Drama 3 and make sound effects
-with MOSS-SoundEffect v2. Native code only: no Python at runtime.
+<p align="center">
+  <strong>Expressive speech and sound effects, running natively on your own machine.</strong><br>
+  Pinned, checksummed <a href="https://github.com/0xShug0/audio.cpp">audio.cpp</a> builds for
+  <a href="https://github.com/Obedience-Corp/obey-voice">Obey Voice</a>. No Python at runtime.
+</p>
 
-You would not normally use this directly. Obey Voice downloads the package and the models.
+<p align="center">
+  <a href="https://github.com/0xShug0/audio.cpp/tree/v0.9.9"><img src="https://img.shields.io/badge/engine-audio.cpp%20v0.9.9-FF6F3C" alt="Engine: audio.cpp v0.9.9"></a>
+  <a href="#packages"><img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Linux-555" alt="Platforms: macOS and Linux"></a>
+  <a href="#packages"><img src="https://img.shields.io/badge/GPU-Metal%20%7C%20CUDA%20%7C%20Vulkan-2EA44F" alt="GPU: Metal, CUDA and Vulkan"></a>
+  <a href="#models"><img src="https://img.shields.io/badge/voice-Built%20with%20Fish%20Audio-3775A9" alt="Voice: Built with Fish Audio"></a>
+  <a href="https://github.com/Obedience-Corp/festival"><img src="https://img.shields.io/badge/built%20with-Festival-7c3aed.svg" alt="Built with Festival"></a>
+</p>
 
-## What it ships
+<p align="center">
+  Voices that laugh, sigh, whisper and sing · animal and scene sounds from a description
+</p>
 
-One package per platform:
+<p align="center">
+  <a href="#packages">Packages</a> ·
+  <a href="#use-it-with-obey-voice">Use it</a> ·
+  <a href="#models">Models</a> ·
+  <a href="#build">Build</a> ·
+  <a href="#built-with-festival">Festival</a>
+</p>
+
+> [!NOTE]
+> There is no release to download yet. Until the first one, [build the package](#build) for your machine.
+
+## Packages
 
 | Package | Runs on |
 | --- | --- |
@@ -31,7 +52,31 @@ audio-cpp-native-<platform>/
   SHA256SUMS
 ```
 
-Model files are separate downloads: Drama 3 is 24.6 GB, MOSS-SoundEffect v2 is 4.0 GB.
+**Tested with real speech** on an Apple M4 Max (Metal), an RTX 5060 Ti 16 GB (CUDA and Vulkan) and a Ryzen 9 3900X
+(CPU). Vulkan has not been tried on an AMD or Intel card, and sound effects have not been run on Linux.
+
+## Use it with Obey Voice
+
+1. Unpack the package for your machine into your Obey Voice models folder as `audio-cpp`, so that
+   `audio-cpp/bin/audiocpp_server` exists.
+2. Download the Drama 3 model into `drama-3` in the same folder.
+3. Add a voice from a short recording.
+
+The [Obey Voice narration guide](https://github.com/Obedience-Corp/obey-voice/blob/main/docs/narration.md#expressive-speech-with-drama-3)
+covers each step, memory needs, and using the voice in chat. Obey Voice uses this engine for speech; sound effects are
+available through `audiocpp_cli` for now.
+
+## Models
+
+Model files are separate downloads. [`models.json`](models.json) pins the exact version and checksum of each.
+
+| Model | Makes | Size | License |
+| --- | --- | --- | --- |
+| [Drama 3](https://huggingface.co/Jmica/Drama-3-GGUF) | Speech | 24.6 GB | Fish Audio Community License 1.0 |
+| [MOSS-SoundEffect v2](https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/MOSS-SoundEffect-v2-GGUF) | Sound effects | 4.0 GB | Apache-2.0 |
+
+**Drama 3's license:** commercial use is free under $500,000 total yearly revenue. Products that use it must show
+"Built with Fish Audio". Hosted text-to-speech services and cloning someone without their consent are not allowed.
 
 ## Build
 
@@ -60,9 +105,14 @@ package then needs about 7 GB of memory plus whatever file cache is free; withou
 The engine version lives in `engine.env`. Model versions live in `models.json`. After changing either, run all three
 smoke checks.
 
-## Model licenses
+## Built with Festival
 
-- **Drama 3:** Fish Audio Community License 1.0. Commercial use is free under $500,000 total yearly revenue.
-  Products that use it must show "Built with Fish Audio". Hosted text-to-speech services and cloning someone without
-  their consent are not allowed.
-- **MOSS-SoundEffect v2:** Apache-2.0.
+This project is planned and built with [Festival](https://github.com/Obedience-Corp/festival), our framework for
+running long projects with AI agents. More at [fest.build](https://fest.build).
+
+---
+
+<p align="center">
+  Built by <a href="https://obediencecorp.com">Obedience Corp</a> ·
+  <a href="https://github.com/Obedience-Corp">GitHub</a>
+</p>
