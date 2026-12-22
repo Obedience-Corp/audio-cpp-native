@@ -54,6 +54,9 @@ just package cuda
 just smoke cuda speech path/to/drama3.gguf   # CPU_LAYERS=24 for a 16 GB card
 ```
 
+On the CPU, or with some layers there, always pass `moe_cpu_expert_mmap=true` as the smoke check does. The CPU
+package then needs about 7 GB of memory plus whatever file cache is free; without it, over 23 GB.
+
 The engine version lives in `engine.env`. Model versions live in `models.json`. After changing either, run all three
 smoke checks.
 

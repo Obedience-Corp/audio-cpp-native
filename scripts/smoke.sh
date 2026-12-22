@@ -42,9 +42,14 @@ fi
 # The server refuses to start without a model.
 [[ "$kind" == speech ]] || { echo "server not checked: needs 'speech <gguf>'"; exit 0; }
 sock="$work/s.sock"
+# Layers on the CPU read the model file's own pages. Without mmap the engine copies them, which can run a machine
+# out of memory: the CPU backend then needs over 23 GB instead of about 7.
+layers="${CPU_LAYERS:-0}"
+if [[ "$backend" == cpu ]]; then layers=40; fi
 (cd / && exec "$pkg/bin/audiocpp_server" --host "unix:$sock" --backend "$backend" --no-ui \
   --model "$model" --family fish_drama3 --model-id drama-3 --task tts --mode streaming \
-  --threads "${THREADS:-8}" --session-option "moe_cpu_expert_layers=${CPU_LAYERS:-0}") > "$work/server.log" 2>&1 &
+  --threads "${THREADS:-8}" --session-option "moe_cpu_expert_layers=$layers" \
+  --session-option moe_cpu_expert_mmap=true --session-option fish_drama3.context_length=4096) > "$work/server.log" 2>&1 &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
 until curl -sf --unix-socket "$sock" http://localhost/health >/dev/null; do
