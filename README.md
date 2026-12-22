@@ -11,6 +11,7 @@
   <a href="#packages"><img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Linux-555" alt="Platforms: macOS and Linux"></a>
   <a href="#packages"><img src="https://img.shields.io/badge/GPU-Metal%20%7C%20CUDA%20%7C%20Vulkan-2EA44F" alt="GPU: Metal, CUDA and Vulkan"></a>
   <a href="#models"><img src="https://img.shields.io/badge/voice-Built%20with%20Fish%20Audio-3775A9" alt="Voice: Built with Fish Audio"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
   <a href="https://github.com/Obedience-Corp/festival"><img src="https://img.shields.io/badge/built%20with-Festival-7c3aed.svg" alt="Built with Festival"></a>
 </p>
 
@@ -104,6 +105,11 @@ package then needs about 7 GB of memory plus whatever file cache is free; withou
 
 The engine version lives in `engine.env`. Model versions live in `models.json`. After changing either, run all three
 smoke checks.
+
+## License
+
+The build scripts and docs here are [Apache-2.0](LICENSE), and so is audio.cpp. Each package carries the licenses of
+everything inside it, including NVIDIA's for the CUDA runtime. The [models](#models) have their own.
 
 ## Built with Festival
 
